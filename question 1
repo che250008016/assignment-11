@@ -1,0 +1,36 @@
+#include <iostream>
+#include <cstdlib>
+using namespace std;
+int main(){
+    
+int* salesfigure = (int *)malloc (100* sizeof (int));
+for(int i = 0; i<100;i++){
+    *(salesfigure+i)=0;
+    
+}
+
+int* new_salesfigure= (int*)realloc(salesfigure,200*sizeof (int));
+for(int i = 0; i<200;i++){
+    *(new_salesfigure+i)=0;
+    
+}
+salesfigure=new_salesfigure;
+
+for(int i = 0; i<200;i++){
+   *(salesfigure+i)=0;
+    
+
+}
+
+for(int i = 0; i<200;i++){
+    cout<<*(salesfigure+i)<<endl;
+   
+
+}
+
+
+free(salesfigure);
+
+
+    return 0;
+}
