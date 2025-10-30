@@ -1,0 +1,31 @@
+#include <iostream>
+#include <cstring> 
+using namespace std;
+
+int main() {
+    
+    char mainString[100]; 
+
+   
+    cout << "Enter the main string: ";
+    cin.getline(mainString, sizeof(mainString));
+
+  
+    char searchSequence[4]; 
+
+    cout << "Enter a sequence of 3 characters to search for: ";
+    cin >> searchSequence;
+
+   
+    char* position = strstr(mainString, searchSequence);
+
+   
+    if (position != nullptr) {
+        int index = position - mainString;
+        cout << "Found '" << searchSequence << "' at position " << index << ".\n";
+    } else {
+        cout << "The sequence '" << searchSequence << "' was not found in the string.\n";
+    }
+
+    return 0;
+}
