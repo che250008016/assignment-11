@@ -1,0 +1,36 @@
+#include <iostream>
+#include <string>
+using namespace std;
+struct student{
+    string name;
+    int age;
+    char gender;
+    string branch;
+};
+
+    
+int main() {
+ student* students = new student[100];
+  for (int i = 0; i < 100; i++) {
+      cout << " enter the first 100 students\n";
+        cin>>students[i].name>>students[i].age>>students[i].gender>>students[i].branch;
+    }
+    
+student* new_students = new student[200];
+ for (int i = 0; i < 100; i++) {
+        new_students[i] = students[i];
+    }
+    for (int i = 100; i < 200; i++) {
+      cout << " enter the next 100 students\n";
+        cin>>new_students[i].name>>new_students[i].age>>new_students[i].gender>>new_students[i].branch;
+    }
+    for (int i = 100; i < 200; i++) {
+      cout << " the 200 students are : \n";
+        cout<<new_students[i].name<<new_students[i].age<<new_students[i].gender<<new_students[i].branch;
+    }
+   delete[] new_students;
+   delete[] students;
+   
+
+    return 0;
+}
